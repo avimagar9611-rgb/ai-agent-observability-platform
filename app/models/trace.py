@@ -1,7 +1,7 @@
 
 from uuid import uuid4
 
-from sqlalchemy import String, Text, Float, Integer, DateTime, func
+from sqlalchemy import String, Text, Float, Integer, DateTime, func, JSON
 from sqlalchemy.orm import Mapped, mapped_column
 
 from database import Base
@@ -49,7 +49,12 @@ class Trace(Base):
         default=0.0,
         server_default="0.0"
     )
-
+    retrieved_chunks: Mapped[list] = mapped_column(
+        JSON,
+        default=list,
+        server_default="[]",
+        nullable=False
+    )
     created_at: Mapped[DateTime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now()

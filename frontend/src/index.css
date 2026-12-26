@@ -1,7 +1,8 @@
+
 :root {
   font-family: Inter, Arial, sans-serif;
-  color: #e2e8f0;
-  background: #0b1120;
+  color: #FFFFFF;
+  background: #101820;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -25,7 +26,8 @@ body,
 body {
   min-height: 100vh;
   overflow-x: hidden;
-  background: #0b1120;
+  background: #101820;
+  color: #FFFFFF;
 }
 
 #root {
