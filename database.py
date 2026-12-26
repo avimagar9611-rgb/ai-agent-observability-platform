@@ -11,14 +11,26 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 load_dotenv()
 
 
+# Get database configuration
+db_host = os.getenv("DB_HOST")
+
+# Enable SSL only for Neon PostgreSQL
+ssl_config = (
+    {"sslmode": "require"}
+    if db_host and "neon.tech" in db_host
+    else {}
+)
+
+
 # Create PostgreSQL connection URL safely
 database_url = URL.create(
     drivername="postgresql+psycopg",
     username=os.getenv("DB_USER"),
     password=os.getenv("DB_PASSWORD"),
-    host=os.getenv("DB_HOST"),
+    host=db_host,
     port=int(os.getenv("DB_PORT", "9611")),
-    database=os.getenv("DB_NAME")
+    database=os.getenv("DB_NAME"),
+    query=ssl_config
 )
 
 
